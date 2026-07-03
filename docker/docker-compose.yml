@@ -1,0 +1,25 @@
+version: '3.8'
+services:
+  xray:
+    image: teddysun/xray:latest
+    container_name: ultravpn-xray
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./configs/server/xray.json:/etc/xray/config.json:ro
+    environment:
+      - TZ=Europe/Moscow
+  hysteria2:
+    image: tobyxdd/hysteria:latest
+    container_name: ultravpn-hy2
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./configs/server/hysteria2.yaml:/etc/hysteria/config.yaml:ro
+      - ./configs/server/cert.pem:/etc/hysteria/cert.pem:ro
+      - ./configs/server/key.pem:/etc/hysteria/key.pem:ro
+  nginx:
+    image: nginx:alpine
+    container_name: ultravpn-nginx
+    restart: unless-stopped
+    network_mode: host

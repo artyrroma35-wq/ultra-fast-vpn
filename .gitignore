@@ -1,0 +1,17 @@
+# Sensitive
+configs/server/*.json
+configs/server/*.yaml
+configs/server/*.pem
+configs/server/*.key
+*.pem
+*.key
+data/
+.env
+# OS
+.DS_Store
+Thumbs.db
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
